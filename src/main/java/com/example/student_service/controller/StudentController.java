@@ -32,4 +32,14 @@ public class StudentController {
         }
         return null;
     }
+    @DeleteMapping("/delete")
+    public String deleteStudent(@RequestParam String id){
+        for(Student student:students){
+            if(Objects.equals(student.getId(), id)){
+                students.remove(student);
+                return "Student with id " + id +" is removed";
+            }
+        }
+        return "No Student Found with that id";
+    }
 }
