@@ -1,6 +1,8 @@
 package com.example.student_service.controller;
 
 import com.example.student_service.entity.Student;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.*;
@@ -22,16 +24,17 @@ public class StudentController {
         return students;
     }
     @PutMapping("/update/{studentId}")
-    public Student updateStudent(@PathVariable String studentId,@RequestBody Student student1){
-        for (Student student:students){
-            if(Objects.equals(student.getId(), studentId)){
+    public ResponseEntity<?> updateStudent(@PathVariable String studentId, @RequestBody Student student1) {
+        for (Student student : students) {
+            if (student.getId().equals(studentId)) {
                 student.setName(student1.getName());
                 student.setRollNo(student1.getRollNo());
-                return student;
+                return ResponseEntity.ok(student);
             }
         }
-        return null;
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body("No Student Present with this id "+ studentId);
     }
+
     @DeleteMapping("/delete")
     public String deleteStudent(@RequestParam String id){
         for(Student student:students){
