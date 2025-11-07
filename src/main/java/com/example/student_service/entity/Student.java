@@ -1,17 +1,21 @@
 package com.example.student_service.entity;
 
+import jakarta.persistence.*;
+
+@Entity
 public class Student {
-    private String id;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
     private String name;
     private String rollNo;
-    //only accessed in the class
+    private String phone;
 
-
-    public String getId() {
+    public Long getId() {
         return id;
     }
 
-    public void setId(String id) {
+    public void setId(Long id) {
         this.id = id;
     }
 
